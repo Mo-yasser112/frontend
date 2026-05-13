@@ -95,16 +95,14 @@ function setupForms() {
             e.preventDefault();
             const email = document.getElementById('loginEmail').value;
             const password = document.getElementById('loginPassword').value;
-            const res = await fetch('../api/login.php', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
-            });
-            const data = await res.json();
-            if (res.ok) {
-                localStorage.setItem('aiUser', JSON.stringify(data.user));
-                window.location.href = 'dashboard.html';
-            } else { alert(data.message); }
+            const fakeUser = {
+  		  id: 1,
+    		    email: email
+	        };
+
+	        localStorage.setItem('aiUser', JSON.stringify(fakeUser));
+
+                        window.location.href = 'dashboard.html';
         });
     }
 
